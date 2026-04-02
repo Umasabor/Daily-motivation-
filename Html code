@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body {
+      background: #1a1a1a;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+    }
+    #quote {
+      font-size: 24px;
+      margin: 20px;
+      color: #4CAF50;
+    }
+    button {
+      padding: 10px 20px;
+      background: #4CAF50;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      border-radius: 5px;
+      margin: 10px;
+    }
+    a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>Daily Motivation</h1>
+  <p id="quote"></p>
+  <button onclick="share()">Share</button>
+  <button id="like-btn">❤️ Like</button>
+  <p id="likes">Liked: 0</p>
+  <a href="favs.html" id="view-favs">View Favs</a>
+
+  <script>
+    const quotes = [ /* 366 quotes */ ];
+    const today = new Date();
+    const seed = today.getFullYear() + today.getMonth() + today.getDate();
+    const randomIndex = (seed * 13) % quotes.length;
+    const quote = quotes[randomIndex];
+    document.getElementById("quote").innerText = quote;
+
+    let likes = localStorage.getItem('likes') || 0;
+    let favs = JSON.parse(localStorage.getItem('favs')) || [];
+    document.getElementById("likes").innerText = `Liked: ${likes}`;
+    document.getElementById("like-btn").onclick = () => {
+      likes++;
+      favs.push(quote);
+      localStorage.setItem('likes', likes);
+      localStorage.setItem('favs', JSON.stringify(favs));
+      document.getElementById("likes").innerText = `Liked: ${likes}`;
+    };
+
+    function share() {
+      const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(quote)}`;
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>
